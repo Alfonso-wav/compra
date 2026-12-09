@@ -1,0 +1,19 @@
+{
+  "name": "compra",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Menús, cesta de la compra y stock para una o varias personas",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Alfonso-wav/compra.git"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  }
+}

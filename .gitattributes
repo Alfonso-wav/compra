@@ -1,0 +1,3 @@
+* text=auto eol=lf
+# Windows necesita saltos de línea CRLF en los .cmd
+*.cmd text eol=crlf

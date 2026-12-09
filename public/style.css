@@ -1,0 +1,76 @@
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#f6f7f4, #171a17);
+  --card: light-dark(#ffffff, #20251f);
+  --text: light-dark(#1d251d, #e8ede6);
+  --muted: light-dark(#5b665a, #a3afa1);
+  --line: light-dark(#d9dfd5, #3a4338);
+  --accent: light-dark(#27693a, #7fcf94);
+  --on-accent: light-dark(#ffffff, #10210f);
+  --warn: light-dark(#fff3d6, #453815);
+  --error: light-dark(#fde3df, #552720);
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.5 system-ui, sans-serif; }
+header, main, #message { max-width: 1280px; margin-inline: auto; padding-inline: 20px; }
+header { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 32px; padding-block: 16px; }
+h1 { font-size: 1.4rem; margin: 0; }
+h2 { font-size: 1.15rem; margin: 0 0 8px; }
+h3 { font-size: 1rem; margin: 16px 0 4px; }
+p { margin: 6px 0; }
+nav { display: flex; flex-wrap: wrap; gap: 4px; }
+nav button { border-color: transparent; background: none; }
+nav button[aria-current="page"] { border-color: var(--accent); color: var(--accent); font-weight: 600; }
+main { padding-bottom: 60px; }
+#message { padding-block: 10px; margin-bottom: 14px; border-radius: 8px; background: var(--warn); }
+#message.error { background: var(--error); }
+
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 18px; margin-bottom: 16px; }
+.columns { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr)); gap: 16px; align-items: start; }
+.fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 12px; }
+.muted { color: var(--muted); font-size: .9rem; }
+.warn { background: var(--warn); border-radius: 8px; padding: 8px 12px; }
+.scroll { overflow-x: auto; }
+
+label { display: block; font-size: .9rem; }
+label.check { display: flex; align-items: center; gap: 8px; font-size: 1rem; margin-top: 12px; }
+input, select, textarea, button { font: inherit; color: inherit; border: 1px solid var(--line); border-radius: 8px; padding: 7px 10px; background: var(--card); }
+label > input:not([type="checkbox"]), label > select, textarea { width: 100%; }
+input[type="checkbox"] { width: 20px; height: 20px; flex: none; accent-color: var(--accent); }
+input[type="number"] { width: 100px; }
+.fields input[type="number"] { width: 100%; }
+textarea { resize: vertical; }
+button { cursor: pointer; }
+button:hover:not(:disabled) { border-color: var(--accent); }
+button.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 600; }
+button:disabled { opacity: .5; cursor: default; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+th { font-size: .85rem; color: var(--muted); font-weight: 600; }
+tr.done .name { text-decoration: line-through; color: var(--muted); }
+code { overflow-wrap: anywhere; user-select: all; }
+.postcode { max-width: 200px; margin-top: 12px; }
+#message { position: sticky; top: 0; z-index: 1; }
+.author { max-width: 400px; margin-top: 12px; }
+.person { display: flex; align-items: end; gap: 12px; margin-bottom: 12px; }
+.person label { flex: 1; }
+.person .person-name { font-size: 1.15rem; font-weight: 600; }
+.notes { margin-top: 12px; }
+.actions { margin: 0 0 16px; }
+select.choice { width: 300px; }
+.picked { max-width: 300px; margin-top: 4px; font-size: .85rem; }
+input.packs { width: 70px; }
+span.warn { display: inline-block; padding: 2px 8px; font-size: .9rem; }
+td .row { margin: 0; flex-wrap: nowrap; }
+details { border-top: 1px solid var(--line); padding: 8px 0; }
+summary { cursor: pointer; }
+
+@media print {
+  :root { color-scheme: light; }
+  header, #message, .no-print, button { display: none !important; }
+  .card { border: 0; padding: 0; }
+}

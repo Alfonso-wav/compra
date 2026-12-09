@@ -1,0 +1,13 @@
+{
+  "manifest_version": 3,
+  "name": "Compra: carro de Mercadona",
+  "version": "1.1.0",
+  "description": "Busca productos y llena el carro de Mercadona desde la app Compra. Nunca tramita el pedido.",
+  "minimum_chrome_version": "116",
+  "permissions": ["scripting", "storage"],
+  "host_permissions": ["https://tienda.mercadona.es/*"],
+  "background": { "service_worker": "background.js" },
+  "content_scripts": [
+    { "matches": ["http://127.0.0.1:3210/*"], "js": ["bridge.js"], "run_at": "document_start" }
+  ]
+}
